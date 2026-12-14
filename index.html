@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>TRADE AI | Intelligence</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#080b12;
+--surface:#101621;
+--surface2:#151e2c;
+--border:#202b3b;
+--blue:#398cff;
+--cyan:#27d5e8;
+--text:#edf3ff;
+--muted:#8492a8;
+--green:#31d6a0;
+}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Inter,Arial,sans-serif;
+min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:1400px;margin:auto;min-height:100vh}
+header{
+height:72px;
+border-bottom:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 24px;
+background:#0c111b;
+position:sticky;top:0;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+width:39px;height:39px;border-radius:12px;
+background:linear-gradient(135deg,#398cff,#24d5e8);
+display:grid;place-items:center;
+color:white;font-weight:900;font-size:20px;
+}
+.brand-name{font-size:18px;font-weight:900;letter-spacing:1px}
+.brand-name span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:15px}
+.online{
+font-size:11px;color:var(--green);
+background:#102a25;border:1px solid #205443;
+padding:8px 11px;border-radius:20px;
+}
+.avatar{
+width:35px;height:35px;border-radius:50%;
+background:#263b58;display:grid;place-items:center;
+font-weight:bold;
+}
+.layout{display:flex;min-height:calc(100vh - 72px)}
+aside{
+width:220px;flex-shrink:0;
+border-right:1px solid var(--border);
+padding:25px 14px;background:#0c111b;
+}
+.section-label{
+font-size:10px;color:#64748b;
+letter-spacing:1.5px;margin:10px 12px 14px;
+}
+.nav-item{
+width:100%;display:flex;align-items:center;
+gap:13px;padding:13px 12px;
+margin-bottom:5px;border:0;border-radius:9px;
+background:transparent;color:var(--muted);
+text-align:left;font-size:13px;
+}
+.nav-item.active{
+background:#172944;color:#75b4ff;
+border:1px solid #244a77;
+}
+.nav-item:hover{background:#182335;color:white}
+.nav-icon{font-size:17px;width:20px;text-align:center}
+.sidebar-bottom{
+margin-top:55px;padding:15px;
+background:#111b29;border:1px solid var(--border);
+border-radius:12px;
+}
+.sidebar-bottom strong{font-size:12px}
+.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px}
+main{flex:1;min-width:0;padding:30px 28px 60px}
+.page-title{
+display:flex;justify-content:space-between;
+align-items:center;gap:15px;margin-bottom:26px;
+}
+.page-title h1{font-size:25px;letter-spacing:-.5px}
+.page-title p{font-size:12px;color:var(--muted);margin-top:7px}
+.date-label{font-size:11px;color:var(--muted)}
+.tag{
+font-size:10px;color:#76b8ff;
+border:1px solid #284c76;
+background:#12233b;padding:7px 10px;border-radius:7px;
+}
+.cards{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:13px;margin-bottom:20px;
+}
+.card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:13px;padding:18px;
+min-width:0;
+}
+.card-label{font-size:11px;color:var(--muted)}
+.card-value{font-size:22px;font-weight:800;margin-top:13px}
+.card-foot{font-size:10px;color:var(--muted);margin-top:9px}
+.card-foot span{color:var(--cyan)}
+.content-grid{
+display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,.85fr);
+gap:16px;
+}
+.panel{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:13px;padding:20px;
+margin-bottom:16px;min-width:0;
+}
+.panel-heading{
+display:flex;align-items:center;
+justify-content:space-between;gap:10px;margin-bottom:20px;
+}
+.panel-heading h2{font-size:14px}
+.panel-heading small{color:var(--muted);font-size:10px}
+.chart-area{
+height:230px;position:relative;
+background:linear-gradient(180deg,#111b2b,#0e1521);
+border-radius:9px;overflow:hidden;
+}
+.chart-area svg{width:100%;height:100%}
+.chart-legend{display:flex;gap:15px;margin-top:14px}
+.legend{font-size:10px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.blue-dot{background:var(--blue)}
+.cyan-dot{background:var(--cyan)}
+.ai-box{
+background:linear-gradient(145deg,#132945,#101a2b);
+border:1px solid #294b72;
+border-radius:13px;padding:19px;
+margin-bottom:16px;
+}
+.ai-header{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.ai-icon{
+width:38px;height:38px;border-radius:11px;
+display:grid;place-items:center;
+background:linear-gradient(135deg,#398cff,#20cbdc);
+font-size:19px;
+}
+.ai-header strong{font-size:13px}
+.ai-header small{display:block;color:#91a9c9;font-size:10px;margin-top:4px}
+.ai-box p{font-size:12px;line-height:1.7;color:#bdcde1}
+.ai-state{
+margin-top:14px;padding:9px;
+border-radius:7px;background:#0d1c2d;
+font-size:10px;color:#79baff;
+}
+.chat-input{display:flex;gap:8px;margin-top:15px}
+.chat-input input{
+width:100%;min-width:0;
+background:#0a1220;border:1px solid #2a3c53;
+border-radius:8px;padding:12px;color:white;
+outline:none;font-size:12px;
+}
+.chat-input button{
+background:var(--blue);border:0;
+border-radius:8px;padding:0 15px;color:white;
+}
+.response{
+display:none;margin-top:12px;
+background:#0b1523;padding:13px;border-radius:9px;
+font-size:12px;line-height:1.7;color:#c8d7ea;
+}
+.history-item{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;
+padding:13px 0;border-bottom:1px solid var(--border);
+font-size:11px;
+}
+.history-item:last-child{border:0}
+.history-item small{display:block;color:var(--muted);margin-top:5px}
+.badge{
+font-size:9px;color:#6fd9b2;
+background:#102b25;padding:6px 8px;border-radius:6px;
+}
+.badge.demo{color:#86baff;background:#172a42}
+.study-list{display:grid;gap:9px}
+.study-item{
+background:#0c1420;border:1px solid var(--border);
+border-radius:9px;padding:13px;
+display:flex;align-items:center;gap:12px;
+}
+.study-icon{font-size:18px}
+.study-item strong{font-size:11px}
+.study-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+footer{text-align:center;padding:25px;color:#64748b;font-size:10px}
+.mobile-nav{display:none}
+@media(max-width:900px){
+.cards{grid-template-columns:repeat(2,1fr)}
+.content-grid{grid-template-columns:1fr}
+aside{width:190px}
+}
+@media(max-width:600px){
+header{height:62px;padding:0 16px}
+.brand-name{font-size:16px}
+.online{font-size:9px}
+.layout{display:block}
+aside{display:none}
+main{padding:23px 15px 100px}
+.page-title h1{font-size:21px}
+.page-title{align-items:flex-start}
+.cards{gap:9px}
+.card{padding:14px}
+.card-value{font-size:19px}
+.panel{padding:15px}
+.chart-area{height:190px}
+.mobile-nav{
+display:flex;position:fixed;bottom:0;left:0;right:0;
+height:67px;background:#0d1420;
+border-top:1px solid var(--border);
+justify-content:space-around;align-items:center;
+z-index:20;
+}
+.mobile-nav button{
+background:transparent;border:0;
+color:#8594a9;font-size:10px;
+display:flex;flex-direction:column;gap:5px;
+align-items:center;
+}
+.mobile-nav button.active{color:#65adff}
+.mobile-nav span{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+ <div class="brand">
+  <div class="logo">T</div>
+  <div class="brand-name">TRADE <span>AI</span></div>
+ </div>
+ <div class="header-right">
+  <div class="online">● SISTEMA DEMO</div>
+  <div class="avatar">T</div>
+ </div>
+</header>
+
+<div class="layout">
+
+<aside>
+ <div class="section-label">PLATAFORMA</div>
+ <button class="nav-item active" onclick="go('inicio',this)"><span class="nav-icon">⌂</span>Visão geral</button>
+ <button class="nav-item" onclick="go('graficos',this)"><span class="nav-icon">▥</span>Gráficos</button>
+ <button class="nav-item" onclick="go('inteligencia',this)"><span class="nav-icon">✧</span>Inteligência AI</button>
+ <button class="nav-item" onclick="go('estudos',this)"><span class="nav-icon">▤</span>Centro de estudos</button>
+ <div class="section-label" style="margin-top:30px">SISTEMA</div>
+ <button class="nav-item" onclick="go('historico',this)"><span class="nav-icon">◷</span>Histórico</button>
+ <div class="sidebar-bottom">
+  <strong>✧ TRADE AI CORE</strong>
+  <p>Motor de inteligência em desenvolvimento. Nenhuma análise externa está conectada.</p>
+ </div>
+</aside>
+
+<main id="inicio">
+
+<div class="page-title">
+ <div>
+  <h1>Painel de inteligência</h1>
+  <p>Bem-vindo à central de análise TRADE AI.</p>
+ </div>
+ <span class="tag">VERSÃO 0.2</span>
+</div>
+
+<div class="cards">
+ <div class="card">
+  <div class="card-label">MOTOR DE IA</div>
+  <div class="card-value" style="color:#ffbd69">OFFLINE</div>
+  <div class="card-foot">Integração pendente</div>
+ </div>
+ <div class="card">
+  <div class="card-label">ANÁLISES REALIZADAS</div>
+  <div class="card-value" id="count">00</div>
+  <div class="card-foot">Nesta sessão</div>
+ </div>
+ <div class="card">
+  <div class="card-label">AMBIENTE</div>
+  <div class="card-value" style="color:var(--cyan)">DEMO</div>
+  <div class="card-foot">Sem operações reais</div>
+ </div>
+ <div class="card">
+  <div class="card-label">BASE DE ESTUDOS</div>
+  <div class="card-value">05</div>
+  <div class="card-foot"><span>●</span> Módulos iniciais</div>
+ </div>
+</div>
+
+<div class="content-grid">
+
+<div>
+
+<section class="panel" id="graficos">
+ <div class="panel-heading">
+  <h2>▥ Visualizador de mercado</h2>
+  <small>GRÁFICO ILUSTRATIVO</small>
+ </div>
+ <div class="chart-area">
+  <svg viewBox="0 0 600 230" preserveAspectRatio="none">
+   <defs>
+    <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+     <stop offset="0%" stop-color="#398cff" stop-opacity=".3"/>
+     <stop offset="100%" stop-color="#398cff" stop-opacity="0"/>
+    </linearGradient>
+   </defs>
+   <g stroke="#253449" stroke-width="1">
+    <path d="M0 40H600 M0 85H600 M0 130H600 M0 175H600 M0 215H600"/>
+    <path d="M100 0V230 M200 0V230 M300 0V230 M400 0V230 M500 0V230"/>
+   </g>
+   <path d="M0 155 L40 145 L80 165 L120 125 L160 138 L200 100 L240 115 L280 78 L320 100 L360 60 L400 85 L440 48 L480 65 L520 35 L560 52 L600 22 L600 230 L0 230Z" fill="url(#area)"/>
+   <path d="M0 155 L40 145 L80 165 L120 125 L160 138 L200 100 L240 115 L280 78 L320 100 L360 60 L400 85 L440 48 L480 65 L520 35 L560 52 L600 22" fill="none" stroke="#398cff" stroke-width="3"/>
+   <path d="M0 180 L100 170 L200 165 L300 155 L400 145 L500 140 L600 130" fill="none" stroke="#27d5e8" stroke-width="1.5" stroke-dasharray="5 6"/>
+  </svg>
+ </div>
+ <div class="chart-legend">
+  <span class="legend"><i class="dot blue-dot"></i>Movimento ilustrativo</span>
+  <span class="legend"><i class="dot cyan-dot"></i>Linha de referência</span>
+ </div>
+ <p style="font-size:10px;color:var(--muted);margin-top:14px">Este gráfico é fictício e não utiliza cotações em tempo real.</p>
+</section>
+
+<section class="panel" id="historico">
+ <div class="panel-heading">
+  <h2>◷ Atividade recente</h2>
+  <small>SESSÃO ATUAL</small>
+ </div>
+ <div id="history">
+  <div class="history-item">
+   <div>Inicialização do projeto<small>TRADE AI CORE</small></div>
+   <span class="badge demo">DEMO</span>
+  </div>
+  <div class="history-item">
+   <div>Base de estudos carregada<small>05 módulos disponíveis</small></div>
+   <span class="badge">OK</span>
+  </div>
+ </div>
+</section>
+
+</div>
+
+<div>
+
+<section class="ai-box" id="inteligencia">
+ <div class="ai-header">
+  <div class="ai-icon">✧</div>
+  <div>
+   <strong>TRADE AI ASSISTANT</strong>
+   <small>Assistente educacional</small>
+  </div>
+ </div>
+ <p>Olá! Sou o núcleo inicial da TRADE AI. Posso explicar conceitos financeiros e ajudar você a estudar gráficos.</p>
+ <div class="ai-state">● Modo local demonstrativo · IA externa não conectada</div>
+ <div class="chat-input">
+  <input id="question" placeholder="Digite sua pergunta...">
+  <button onclick="ask()">➤</button>
+ </div>
+ <div class="response" id="answer"></div>
+</section>
+
+<section class="panel" id="estudos">
+ <div class="panel-heading">
+  <h2>▤ Centro de estudos</h2>
+  <small>ACADEMIA</small>
+ </div>
+ <div class="study-list">
+  <div class="study-item"><span class="study-icon">🕯️</span><div><strong>Velas japonesas</strong><small>Corpo, pavios e períodos</small></div></div>
+  <div class="study-item"><span class="study-icon">📈</span><div><strong>Tendências</strong><small>Alta, baixa e lateralização</small></div></div>
+  <div class="study-item"><span class="study-icon">🎯</span><div><strong>Suporte e resistência</strong><small>Regiões de preço</small></div></div>
+  <div class="study-item"><span class="study-icon">📊</span><div><strong>Indicadores</strong><small>Ferramentas de análise</small></div></div>
+  <div class="study-item"><span class="study-icon">🛡️</span><div><strong>Gestão de risco</strong><small>Proteção de capital</small></div></div>
+ </div>
+</section>
+
+</div>
+</div>
+<footer>TRADE AI · INTELLIGENCE PLATFORM · 2026</footer>
+</main>
+</div>
+
+<nav class="mobile-nav">
+ <button class="active" onclick="go('inicio',this)"><span>⌂</span>Início</button>
+ <button onclick="go('graficos',this)"><span>▥</span>Gráficos</button>
+ <button onclick="go('inteligencia',this)"><span>✧</span>IA</button>
+ <button onclick="go('estudos',this)"><span>▤</span>Estudos</button>
+ <button onclick="go('historico',this)"><span>◷</span>Histórico</button>
+</nav>
+
+<script>
+let total=0;
+
+function go(id,button){
+ const target=document.getElementById(id);
+ if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+ document.querySelectorAll(".nav-item,.mobile-nav button").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+}
+
+function ask(){
+ const input=document.getElementById("question");
+ const answer=document.getElementById("answer");
+ const question=input.value.trim().toLowerCase();
+
+ if(!question)return;
+
+ let response="Ainda não tenho esse assunto na minha base local. A conexão com um modelo de inteligência artificial será implementada em uma próxima versão.";
+
+ if(question.includes("vela")){
+  response="VELAS JAPONESAS: mostram a movimentação do preço em um período. O corpo representa abertura e fechamento. Os pavios representam os extremos alcançados. Uma vela isolada não prevê o próximo movimento.";
+ }else if(question.includes("tendência")){
+  response="TENDÊNCIAS: são classificadas como alta, baixa ou lateral. A análise considera a sequência dos movimentos de preço. Uma tendência anterior não garante sua continuação.";
+ }else if(question.includes("suporte")){
+  response="SUPORTE: região em que o preço encontrou interesse comprador anteriormente. É uma referência de estudo, não uma garantia de reversão.";
+ }else if(question.includes("resistência")){
+  response="RESISTÊNCIA: região em que o preço encontrou pressão vendedora anteriormente. O preço pode ultrapassar essa região.";
+ }else if(question.includes("risco")){
+  response="GESTÃO DE RISCO: estuda a exposição a perdas, o tamanho das posições e a preservação do capital. Nunca utilize dinheiro necessário para despesas.";
+ }else if(question.includes("indicador")){
+  response="INDICADORES: ferramentas matemáticas aplicadas aos dados de mercado. Exemplos incluem médias móveis, RSI e MACD. Nenhum indicador prevê resultados com certeza.";
+ }
+
+ answer.textContent=response;
+ answer.style.display="block";
+ total++;
+ document.getElementById("count").textContent=String(total).padStart(2,"0");
+
+ const history=document.getElementById("history");
+ const item=document.createElement("div");
+ item.className="history-item";
+ const info=document.createElement("div");
+ info.textContent="Estudo: "+input.value;
+ const small=document.createElement("small");
+ small.textContent="Pergunta registrada nesta sessão";
+ info.appendChild(small);
+ const badge=document.createElement("span");
+ badge.className="badge demo";
+ badge.textContent="LOCAL";
+ item.appendChild(info);
+ item.appendChild(badge);
+ history.prepend(item);
+
+ input.value="";
+}
+
+document.getElementById("question").addEventListener("keydown",function(e){
+ if(e.key==="Enter")ask();
+});
+</script>
+</body>
+</html>
